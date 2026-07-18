@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary desktop experience is intentionally scroll-free. Below the
+   viewport this app is designed for, we allow the shell itself to scroll
+   rather than clip content — see the lg: breakpoint handling in App.tsx. */
+@media (max-width: 1023px) {
+  html, body, #root {
+    height: auto;
+    overflow-y: auto;
+  }
+}
