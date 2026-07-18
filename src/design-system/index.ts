@@ -12,6 +12,7 @@ export * from './components/ScenarioSwitcher';
 export * from './components/TrustBadge';
 export * from './components/AnimatedConnector';
 export * from './components/ContentstackQueryPanel';
+export * from './components/ContentstackContentPanel';
 export * from './components/SideDrawer';
 export * from './components/ToastNotification';
 export * from './components/LoadingSequence';

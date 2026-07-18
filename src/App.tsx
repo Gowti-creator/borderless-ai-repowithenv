@@ -8,11 +8,10 @@ import {
   ReasoningTimeline,
   ConfidenceRing,
   ExperienceModule,
-  ExperienceShelf,
   ScenarioSwitcher,
   TrustBadge,
   AnimatedConnector,
-  ContentstackQueryPanel,
+  ContentstackContentPanel,
   SideDrawer,
   ToastNotification,
   LoadingSequence,
@@ -217,21 +216,16 @@ export default function App() {
             Experience · via Contentstack
           </span>
         </div>
-        <ContentstackQueryPanel
-          contentType={engine.query.contentType}
-          locale={engine.query.locale}
-          filters={engine.query.filters}
-          state={engine.queryState}
-          className="mb-2 shrink-0"
-        />
         <div className="min-h-0 flex-1 overflow-hidden">
-          <ExperienceShelf
+          <ContentstackContentPanel
             modules={engine.modules}
+            locale={engine.query.locale}
             totalCount={CATALOG_TOTAL}
             visibleCount={4}
             state={engine.shelfState}
             onOpenModule={() => setModulesDrawerOpen(true)}
             onViewAll={() => setModulesDrawerOpen(true)}
+            className="h-full"
           />
         </div>
       </div>
