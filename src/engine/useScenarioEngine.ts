@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { ComponentState, SignalStatus } from '../design-system';
 import { SIGNALS, scenarioById } from './scenarios';
 import { buildCascadePlan, CASCADE_TOTAL_MS } from './plan';
+import { fetchExperienceModules } from '../services/contentstack';
 import type {
   CascadeTarget,
   IntentSnapshot,
@@ -84,6 +85,7 @@ export function useScenarioEngine(initialId: ScenarioId = 'preparing_journey'): 
   });
 
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const requestSeq = useRef(0);
   const clearTimers = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
@@ -108,6 +110,7 @@ export function useScenarioEngine(initialId: ScenarioId = 'preparing_journey'): 
 
   const transition = useCallback((id: ScenarioId) => {
     clearTimers();
+    const mySeq = ++requestSeq.current;
     const scenario = scenarioById(id);
     const plan = buildCascadePlan();
 
@@ -148,8 +151,14 @@ export function useScenarioEngine(initialId: ScenarioId = 'preparing_journey'): 
             break;
           }
           case 'shelf': {
-            setModules(scenario.modules);
             setShelfState('animated');
+            fetchExperienceModules(scenario.query).then((mods) => {
+              // A newer transition may have started while this was in
+              // flight — ignore a response that's no longer current.
+              if (mySeq === requestSeq.current) {
+                setModules(mods);
+              }
+            });
             after(beat.durationMs, () => setShelfState('success'));
             break;
           }

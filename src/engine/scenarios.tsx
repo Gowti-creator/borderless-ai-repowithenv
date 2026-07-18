@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { SignalStatus } from '../design-system';
 import type { ScenarioDefinition, ScenarioId } from './types';
+import { listModulesForIntentSync } from '../services/contentstack';
 import {
   CalendarIcon,
   MailIcon,
@@ -9,14 +10,7 @@ import {
   HotelIcon,
   IdIcon,
   LeafIcon,
-  BusIcon,
-  CardIcon,
   ForkKnifeIcon,
-  PhoneIcon,
-  MessageIcon,
-  WifiIcon,
-  CloudIcon,
-  ShieldIcon,
   AlertIcon,
   ClockIcon,
 } from '../icons';
@@ -76,12 +70,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'preparing_journey', mission: 'business_trip', stage: 'pre_departure' },
     },
-    modules: [
-      { id: 'arrival_guide_pj', icon: <PlaneIcon />, title: 'Airport Arrival Guide', description: 'Immigration, baggage & customs at HND, tuned for an Indian passport.' },
-      { id: 'suica_pj', icon: <CardIcon />, title: 'Digital Suica Setup', description: 'Provision a Suica card in Apple Wallet before boarding.' },
-      { id: 'weather_pj', icon: <CloudIcon />, title: 'Weather Advisory', description: '7-day Tokyo forecast with packing recommendations.' },
-      { id: 'veg_pj', icon: <ForkKnifeIcon />, title: 'Vegetarian Restaurant Guide', description: 'Verified vegetarian spots within 800m of your hotel.' },
-    ],
+    modules: listModulesForIntentSync('preparing_journey'),
     reasoning: { note: 'Calendar event and flight booking together confirm an imminent international departure.' },
   },
   {
@@ -99,12 +88,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'flight_delayed', mission: 'business_trip', delay_minutes: 160 },
     },
-    modules: [
-      { id: 'rebooking_fd', icon: <PlaneIcon />, title: 'Rebooking Assistance', description: 'Amadeus-sourced alternative flights within your fare rules.' },
-      { id: 'lounge_fd', icon: <ClockIcon />, title: 'Lounge Access Guide', description: 'Nearest lounge to Gate 22 covered by your card benefits.' },
-      { id: 'weather_fd', icon: <CloudIcon />, title: 'Weather Advisory', description: 'Tokyo forecast unaffected — delay is departure-side only.' },
-      { id: 'notify_fd', icon: <HotelIcon />, title: 'Notify Hotel of Late Arrival', description: 'Send your revised ETA and hold your Shinjuku check-in.' },
-    ],
+    modules: listModulesForIntentSync('flight_delayed'),
     reasoning: {
       note: 'Amadeus flight-status signal flipped from on-time to delayed — Mission re-evaluated and held; only Intent escalates.',
     },
@@ -127,12 +111,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'landing', mission: 'business_trip', airport: 'HND' },
     },
-    modules: [
-      { id: 'arrival_guide_l', icon: <PlaneIcon />, title: 'Airport Arrival Guide', description: 'Immigration, baggage & customs at HND, tuned for an Indian passport.' },
-      { id: 'suica_l', icon: <CardIcon />, title: 'Digital Suica Setup', description: 'Activate your pre-provisioned Suica card before the limousine bus.' },
-      { id: 'esim_l', icon: <WifiIcon />, title: 'SIM / eSIM Setup', description: 'Your eSIM plan switches on automatically now that you have landed.' },
-      { id: 'etiquette_l', icon: <MessageIcon />, title: 'Japanese Etiquette', description: 'Business greetings, meishi exchange and dining norms.' },
-    ],
+    modules: listModulesForIntentSync('landing'),
     reasoning: { note: 'GPS coordinates entered the Haneda Airport geofence — flight signal confirms scheduled landing.' },
   },
   {
@@ -150,12 +129,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'reach_hotel', mission: 'business_trip', transport_mode: 'transit' },
     },
-    modules: [
-      { id: 'transport_rh', icon: <BusIcon />, title: 'Transport From Airport', description: 'Fastest routes from Haneda to Shinjuku, compared by cost and time.' },
-      { id: 'suica_rh', icon: <CardIcon />, title: 'Digital Suica Balance', description: 'Balance check before your ride — top up if under ¥500.' },
-      { id: 'etiquette_rh', icon: <MessageIcon />, title: 'Japanese Etiquette', description: 'Business greetings, meishi exchange and dining norms.' },
-      { id: 'esim_rh', icon: <WifiIcon />, title: 'SIM / eSIM Setup', description: 'Confirm your eSIM is active for turn-by-turn transit directions.' },
-    ],
+    modules: listModulesForIntentSync('reach_hotel'),
     reasoning: { note: 'GPS trajectory after immigration points toward the booked Shinjuku hotel.' },
   },
   {
@@ -176,12 +150,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'find_food', mission: 'business_trip', diet: 'vegetarian', radius_m: 800 },
     },
-    modules: [
-      { id: 'veg_ff', icon: <ForkKnifeIcon />, title: 'Vegetarian Restaurant Guide', description: 'Verified vegetarian spots within 800m of your hotel.' },
-      { id: 'dining_ff', icon: <MessageIcon />, title: 'Japanese Dining Etiquette', description: 'Ordering, seating and payment norms for solo diners.' },
-      { id: 'weather_ff', icon: <CloudIcon />, title: 'Weather Advisory', description: 'Light rain expected after 8pm — pack accordingly.' },
-      { id: 'emergency_ff', icon: <PhoneIcon />, title: 'Emergency Contacts', description: 'Embassy, insurer, local police and hotel concierge, one tap.' },
-    ],
+    modules: listModulesForIntentSync('find_food'),
     reasoning: { note: 'Hotel check-in signal plus local evening hours raises dinner as the next likely need.' },
   },
   {
@@ -202,12 +171,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
       locale: 'en-in',
       filters: { intent: 'emergency', mission: 'business_trip', priority: 'critical' },
     },
-    modules: [
-      { id: 'emergency_e', icon: <PhoneIcon />, title: 'Emergency Contacts', description: 'Embassy, insurer, local police and hotel concierge, one tap.' },
-      { id: 'insurance_e', icon: <ShieldIcon />, title: 'Insurance & Embassy', description: 'Your policy number and the nearest consulate, pre-filled.' },
-      { id: 'rebooking_e', icon: <PlaneIcon />, title: 'Rebooking Assistance', description: 'Amadeus-sourced alternative return flights within fare rules.' },
-      { id: 'concierge_e', icon: <HotelIcon />, title: 'Hotel Concierge', description: 'Notify your hotel of the disruption and extend your stay.' },
-    ],
+    modules: listModulesForIntentSync('emergency'),
     reasoning: {
       note: 'Two independent signals changed at once — Mission was re-evaluated and confirmed stable; only Intent escalates to Emergency.',
     },

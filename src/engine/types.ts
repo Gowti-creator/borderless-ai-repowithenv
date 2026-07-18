@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import type { SignalStatus } from '../design-system';
+import type { ModuleSnapshot } from '../services/contentstack';
+
+export type { ModuleSnapshot };
 
 export type ScenarioId =
   | 'preparing_journey'
@@ -36,13 +39,6 @@ export interface QuerySnapshot {
   contentType: string;
   locale: string;
   filters: Record<string, string | number>;
-}
-
-export interface ModuleSnapshot {
-  id: string;
-  icon: ReactNode;
-  title: string;
-  description: string;
 }
 
 export interface ReasoningSnapshot {
